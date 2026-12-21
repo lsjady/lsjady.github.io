@@ -84,7 +84,7 @@
   .card .num{ font-family:'Lora',serif; font-style:italic; color:var(--coral); font-size:1.5rem; }
   .card h3{ font-size:1.3rem; margin:10px 0 10px; }
   .card p{ color:var(--muted); font-size:.98rem; }
-  .quote{ margin-top:56px; padding:30px 36px; border-left:3px solid var(--coral); background:linear-gradient(90deg, rgba(224,102,58,.09), transparent); font-family:'Lora',serif; font-style:italic; font-size:1.45rem; color:var(--ink); line-height:1.45; }
+  .quote{ margin-top:40px; padding:30px 36px; border-left:3px solid var(--coral); background:linear-gradient(90deg, rgba(224,102,58,.09), transparent); font-family:'Lora',serif; font-style:italic; font-size:1.45rem; color:var(--ink); line-height:1.45; }
 
   /* delivery */
   .delivery{ background:var(--paper); }
@@ -227,43 +227,82 @@
     .quote{ font-size:1.2rem; padding:24px; }
   }
   @media (prefers-reduced-motion: reduce){ .reveal{ opacity:1; transform:none; transition:none; } html{ scroll-behavior:auto; } }
+  /* guarantee pill */
+  .guarantee{ display:inline-flex; align-items:center; gap:12px; margin-top:40px; padding:14px 20px; border-radius:14px; background:rgba(255,255,255,.07); border:1px solid rgba(246,165,127,.45); color:#fff; font-size:1rem; }
+  .guarantee svg{ width:26px; height:26px; flex:0 0 26px; color:var(--coral-soft); }
+  .guarantee b{ color:var(--coral-soft); font-weight:600; }
+  /* no-tech band */
+  .easy{ background:var(--coral); color:#fff; padding:80px 0; }
+  .easy .wrap{ display:grid; grid-template-columns:1.2fr .8fr; gap:50px; align-items:center; }
+  .easy h2{ color:#fff; margin-top:0; }
+  .easy p{ color:#FFE9DF; font-size:1.12rem; }
+  .chat{ background:#fff; border-radius:20px; padding:20px; box-shadow:0 30px 60px rgba(90,30,10,.25); color:var(--text); font-size:.95rem; }
+  .chat .msg{ padding:10px 14px; border-radius:14px; margin-bottom:10px; max-width:85%; line-height:1.45; }
+  .chat .them{ background:#F1F3F5; }
+  .chat .me{ background:#DCF8C6; margin-left:auto; }
+  .chat .meta{ font-size:.72rem; color:#8A939E; margin-top:4px; }
+  /* about */
+  .about .wrap{ display:grid; grid-template-columns:.8fr 1.2fr; gap:60px; align-items:center; }
+  .portrait{ aspect-ratio:4/5; border-radius:28px; background:radial-gradient(120% 90% at 100% 0%, var(--ink-soft), var(--ink) 60%); display:grid; place-items:center; position:relative; overflow:hidden; box-shadow:0 30px 60px rgba(18,48,79,.22); }
+  .portrait img{ width:100%; height:100%; object-fit:cover; }
+  .portrait .mono{ font-family:'Lora',serif; font-size:6rem; color:var(--coral-soft); letter-spacing:.02em; }
+  .portrait .ring{ position:absolute; inset:22px; border:1.5px solid rgba(246,165,127,.35); border-radius:20px; }
+  .about .sign{ font-family:'Lora',serif; font-style:italic; font-size:1.5rem; color:var(--ink); margin-top:22px; }
+  .about .meta{ display:flex; gap:12px; flex-wrap:wrap; margin-top:26px; }
+  .about .chip{ font-size:.88rem; padding:8px 14px; border-radius:999px; background:var(--paper); border:1px solid var(--line); color:var(--ink); }
+  /* faq */
+  .faq-list{ max-width:820px; margin-top:44px; }
+  .faq-list details{ background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:0 26px; margin-bottom:12px; transition:box-shadow .2s; }
+  .faq-list details[open]{ box-shadow:0 14px 30px rgba(18,48,79,.08); }
+  .faq-list summary{ cursor:pointer; list-style:none; padding:22px 30px 22px 0; font-weight:600; color:var(--ink); font-size:1.05rem; position:relative; }
+  .faq-list summary::-webkit-details-marker{ display:none; }
+  .faq-list summary:after{ content:"+"; position:absolute; right:0; top:50%; transform:translateY(-50%); font-size:1.5rem; color:var(--coral); font-weight:400; }
+  .faq-list details[open] summary:after{ content:"–"; }
+  .faq-list details p{ color:var(--muted); padding-bottom:22px; }
+  @media (max-width:980px){ .easy .wrap, .about .wrap{ grid-template-columns:1fr; } .portrait{ max-width:360px; } }
+  /* language switch */
+  .lang{ display:inline-flex; border:1px solid rgba(255,255,255,.25); border-radius:999px; padding:3px; margin-right:14px; }
+  .lang button{ border:0; background:transparent; color:#C9D3DF; font:inherit; font-size:.8rem; font-weight:700; letter-spacing:.08em; padding:6px 11px; border-radius:999px; cursor:pointer; }
+  .lang button.active{ background:var(--coral); color:#fff; }
+  .nav-right{ display:flex; align-items:center; }
+  .en-only{ display:none; }
+  html[lang="en"] .pt-only{ display:none; }
+  html[lang="en"] .en-only{ display:block; }
+  @media (max-width:680px){ .lang{ margin-right:8px; } }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="#topo" class="logo" aria-label="LS Vision, início"><span class="mark">LS</span><span class="name">LS VISION</span></a>
+    <a href="#topo" class="logo" aria-label="LS Vision"><span class="mark">LS</span><span class="name">LS VISION</span></a>
     <ul>
-      <li><a href="#por-que">Por que ter um site</a></li>
-      <li><a href="#como-funciona">Como funciona</a></li>
-      <li><a href="#planos">Planos</a></li>
+      <li><a href="#por-que" data-i18n="nav1">Por que ter um site</a></li>
+            <li><a href="#planos" data-i18n="nav3">Planos</a></li>
       <li><a href="#google">Google</a></li>
+      <li><a href="#quem-sou" data-i18n="nav4">Quem sou</a></li>
+      <li><a href="#duvidas" data-i18n="nav5">Dúvidas</a></li>
     </ul>
-    <a class="btn btn-coral wa-link" href="#" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.4Z"/></svg>
-      <span>Falar no WhatsApp</span>
-    </a>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button data-lang="pt" class="active">PT</button><button data-lang="en">EN</button>
+      </div>
+      <a class="btn btn-coral wa-link" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.4Z"/></svg><span data-i18n="navcta">Falar no WhatsApp</span></a>
+    </div>
   </div>
 </header>
 
-<!-- HERO -->
 <section class="hero" id="topo">
   <div class="wrap">
     <div>
-      <div class="eyebrow">Sites profissionais para empresas</div>
-      <h1>Seu negócio merece ser <em>encontrado</em>.</h1>
-      <p>Um site próprio, bonito e pronto para transformar quem procura em quem compra. Sob medida e no ar em até 24 horas.</p>
+      <div class="eyebrow" data-i18n="heroEyebrow">Sites profissionais para empresas</div>
+      <h1 data-i18n="heroTitle">Seu negócio merece ser <em>encontrado</em>.</h1>
+      <p data-i18n="heroText">Um site próprio, bonito e pronto para transformar cada interessado em um novo cliente.</p>
       <div class="ctas">
-        <a class="btn btn-coral wa-link" href="#" target="_blank" rel="noopener">Quero meu site</a>
-        <a class="btn btn-ghost" href="#planos">Ver planos</a>
+        <a class="btn btn-coral wa-link" href="#" target="_blank" rel="noopener" data-i18n="heroCta">Tirar dúvidas pelo WhatsApp</a>
+        <a class="btn btn-ghost" href="#planos" data-i18n="heroCta2">Ver planos</a>
       </div>
-      <div class="trust">
-        <div><b>24h</b>para o site simples no ar</div>
-        <div><b>100%</b>sob medida</div>
-        <div><b>R$ 0</b>para corrigir erros</div>
-      </div>
+      <div class="guarantee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="guarantee">Você só paga <b>depois de ver e aprovar</b> o seu site.</span></div>
     </div>
     <div class="mock" aria-hidden="true">
       <div class="browser"><div class="bar"><i></i><i></i><i></i><div class="url"></div></div><div class="b-hero"></div><div class="b-row"><span></span><span></span><span></span></div></div>
@@ -272,200 +311,339 @@
   </div>
 </section>
 
-<!-- POR QUE -->
 <section id="por-que">
   <div class="wrap">
     <div class="reveal">
-      <div class="eyebrow">Por que ter um site</div>
-      <h2>Antes de comprar, o cliente <em>pesquisa</em>.</h2>
-      <p class="lead">Ele procura no Google, compara opções e escolhe quem passa mais confiança. Se o seu negócio não aparece, ou aparece só com uma rede social, essa venda pode ir para o concorrente.</p>
+      <div class="eyebrow" data-i18n="whyEyebrow">Por que ter um site</div>
+      <h2 data-i18n="whyTitle">Antes de comprar, o cliente <em>pesquisa</em>.</h2>
+      <p class="lead" data-i18n="whyText">Até quem chega por indicação procura o seu nome no Google antes de ir. Se não encontra nada, ou encontra só uma rede social parada, a indicação pode virar cliente do concorrente.</p>
     </div>
+    <div class="quote reveal" data-i18n="quote">Rede social chama atenção. O site fecha a venda: é ali que o cliente encontra tudo de que precisa para escolher você.</div>
     <div class="grid4">
-      <div class="card reveal"><div class="num">01</div><h3>Ser encontrado</h3><p>Quem procura pelo seu serviço na sua região chega até você, e não só quem já te conhece.</p></div>
-      <div class="card reveal"><div class="num">02</div><h3>Passar confiança</h3><p>Um site profissional mostra que o negócio é sério, estabelecido e cuidadoso com o cliente.</p></div>
-      <div class="card reveal"><div class="num">03</div><h3>Vender a qualquer hora</h3><p>Serviços, preços, fotos e localização disponíveis 24 horas, mesmo com as portas fechadas.</p></div>
-      <div class="card reveal"><div class="num">04</div><h3>Ter algo que é seu</h3><p>Nas redes sociais, as regras e o alcance mudam sem aviso. O site é o seu endereço na internet.</p></div>
+      <div class="card reveal"><div class="num">01</div><h3 data-i18n="c1t">Ser encontrado</h3><p data-i18n="c1p">Quem procura pelo seu serviço na sua região chega até você, e não só quem já te conhece.</p></div>
+      <div class="card reveal"><div class="num">02</div><h3 data-i18n="c2t">Passar confiança</h3><p data-i18n="c2p">Um site profissional mostra que o negócio é sério, estabelecido e cuidadoso com o cliente.</p></div>
+      <div class="card reveal"><div class="num">03</div><h3 data-i18n="c3t">Vender a qualquer hora</h3><p data-i18n="c3p">Serviços, preços, fotos e localização disponíveis 24 horas, mesmo com as portas fechadas.</p></div>
+      <div class="card reveal"><div class="num">04</div><h3 data-i18n="c4t">Ter algo que é seu</h3><p data-i18n="c4p">Nas redes sociais, as regras e o alcance mudam sem aviso. O site é o seu endereço na internet.</p></div>
     </div>
-    <div class="quote reveal">Rede social chama atenção. O site fecha a venda: é ali que o cliente encontra tudo de que precisa para escolher você.</div>
   </div>
 </section>
 
-<!-- ENTREGA -->
+<section class="easy" id="sem-complicacao">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow" style="color:#FFE1D3" data-i18n="easyEyebrow">Sem complicação</div>
+      <h2 data-i18n="easyTitle">Você não precisa saber mexer em nada.</h2>
+      <p data-i18n="easyText">Quer trocar um preço, uma foto ou o horário de funcionamento? É só mandar uma mensagem no WhatsApp. Eu faço por você, e você continua cuidando do que sabe fazer de melhor: o seu negócio.</p>
+    </div>
+    <div class="chat reveal" aria-hidden="true">
+      <div class="msg them"><span data-i18n="chat1">Oi, Jady! Muda o preço do corte para R$ 60?</span><div class="meta">10:02</div></div>
+      <div class="msg me"><span data-i18n="chat2">Prontinho, já está atualizado no site!</span><div class="meta">10:09 ✓✓</div></div>
+    </div>
+  </div>
+</section>
+
 <section class="delivery" id="como-funciona">
   <div class="wrap">
     <div class="reveal">
-      <div class="eyebrow">O que a LS Vision entrega</div>
-      <h2>Um site com a <em>cara</em> do seu negócio.</h2>
+      <div class="eyebrow" data-i18n="delEyebrow">O que a LS Vision entrega</div>
+      <h2 data-i18n="delTitle">Um site com a <em>cara</em> do seu negócio.</h2>
     </div>
     <div class="split">
       <div>
-        <div class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 5.6L20 9.3l-4 4 1 5.7L12 16.3 7 19l1-5.7-4-4 5.4-.7L12 3z"/></svg></div><div><h4>Feito sob medida</h4><p>Nada de modelo genérico. Cores, textos e fotos pensados para o seu público.</p></div></div>
-        <div class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></div><div><h4>Perfeito no celular</h4><p>A maioria dos clientes vai abrir pelo celular, e o site fica impecável lá.</p></div></div>
-        <div class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><h4>Contato em um toque</h4><p>Botão do WhatsApp, mapa e horários à mão para o cliente chegar até você.</p></div></div>
-        <div class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div><div><h4>Tranquilidade garantida</h4><p>Se algo parar de funcionar, a correção é por nossa conta.</p></div></div>
+        <div class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 5.6L20 9.3l-4 4 1 5.7L12 16.3 7 19l1-5.7-4-4 5.4-.7L12 3z"/></svg></div><div><h4 data-i18n="f1t">Feito sob medida</h4><p data-i18n="f1p">Nada de modelo genérico. Cores, textos e fotos pensados para o seu público.</p></div></div>
+        <div class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></div><div><h4 data-i18n="f2t">Perfeito no celular</h4><p data-i18n="f2p">A maioria dos clientes vai abrir pelo celular, e o site fica impecável lá.</p></div></div>
+        <div class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><h4 data-i18n="f3t">Contato em um toque</h4><p data-i18n="f3p">Botão do WhatsApp, mapa e horários à mão para o cliente chegar até você.</p></div></div>
+        <div class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4V5z"/></svg></div><div><h4 data-i18n="f4t">Atendimento direto</h4><p data-i18n="f4p">Você fala direto comigo pelo WhatsApp, sem robô e sem central de atendimento.</p></div></div>
       </div>
       <div class="big24 reveal">
-        <div class="eyebrow">Entrega</div>
+        <div class="eyebrow" data-i18n="bigEyebrow">Entrega</div>
         <div class="n">24<small>h</small></div>
-        <p>Depois da sua aprovação e do pagamento, o site simples fica no ar em até 24 horas. Seu negócio começa a ser encontrado já.</p>
+        <p data-i18n="bigText">Depois da sua aprovação e do pagamento, o site simples fica no ar em até 24 horas. Seu negócio começa a ser encontrado já.</p>
       </div>
     </div>
     <div class="timeline">
-      <div class="step reveal"><div class="dot">1</div><div><b>Conversa</b><span>Entendemos o seu negócio e escolhemos o plano</span></div></div>
-      <div class="step reveal"><div class="dot">2</div><div><b>Conteúdo</b><span>Você envia logo, fotos e informações</span></div></div>
-      <div class="step reveal"><div class="dot">3</div><div><b>Apresentação</b><span>Mostramos o site por videochamada e ajustamos juntos</span></div></div>
-      <div class="step reveal"><div class="dot">4</div><div><b>Aprovação</b><span>Você aprova e só então faz o pagamento</span></div></div>
-      <div class="step reveal"><div class="dot">5</div><div><b>No ar em 24h</b><span>Seu site publicado em até 24 horas</span></div></div>
+      <div class="step reveal"><div class="dot">1</div><div><b data-i18n="s1t">Conversa</b><span data-i18n="s1p">Entendemos o seu negócio e escolhemos o plano</span></div></div>
+      <div class="step reveal"><div class="dot">2</div><div><b data-i18n="s2t">Conteúdo</b><span data-i18n="s2p">Você envia logo, fotos e informações</span></div></div>
+      <div class="step reveal"><div class="dot">3</div><div><b data-i18n="s3t">Apresentação</b><span data-i18n="s3p">Mostramos o site por videochamada e ajustamos juntos</span></div></div>
+      <div class="step reveal"><div class="dot">4</div><div><b data-i18n="s4t">Aprovação</b><span data-i18n="s4p">Você aprova e só então faz o pagamento</span></div></div>
+      <div class="step reveal"><div class="dot">5</div><div><b data-i18n="s5t">No ar em 24h</b><span data-i18n="s5p">Seu site publicado</span></div></div>
     </div>
-    <p class="promise reveal">Você só paga depois de ver e aprovar o seu site.</p</div>
   </div>
 </section>
 
-<!-- PLANOS -->
 <section id="planos">
   <div class="wrap">
     <div class="reveal">
-      <div class="eyebrow">Investimento</div>
-      <h2>Escolha como quer <em>começar</em>.</h2>
-      <div class="toggle" role="tablist" aria-label="Tipo de site">
-        <button class="active" data-type="simples" role="tab" aria-selected="true">Site simples</button>
-        <button data-type="elaborado" role="tab" aria-selected="false">Site elaborado</button>
+      <div class="eyebrow" data-i18n="planEyebrow">Investimento</div>
+      <h2 data-i18n="planTitle">Escolha como quer <em>começar</em>.</h2>
+      <div class="toggle" role="tablist">
+        <button class="active" data-type="simples" role="tab" aria-selected="true" data-i18n="tSimple">Site simples</button>
+        <button data-type="elaborado" role="tab" aria-selected="false" data-i18n="tAdv">Site elaborado</button>
       </div>
-      <p class="type-note" id="typeNote">Apresentação do negócio com serviços, preços, fotos, horários, mapa e WhatsApp.</p>
+      <p class="type-note" id="typeNote"></p>
     </div>
     <div class="plans">
       <div class="plan featured reveal">
-        <div class="badge">Mais completo</div>
-        <h3>Plano Mensal</h3>
-        <p class="desc">Para quem quer o site no ar sem se preocupar com nada técnico.</p>
-        <div class="price"><span class="cur">R$</span><span class="val" data-simples="500" data-elaborado="900">500</span><span class="per">/mês</span></div>
+        <div class="badge" data-i18n="badge">Mais tranquilo</div>
+        <h3 data-i18n="p1t">Plano Mensal</h3>
+        <p class="desc" data-i18n="p1d">Para quem não quer se preocupar com nada: eu cuido de tudo, todo mês.</p>
+        <div class="price"><span class="cur" data-i18n="cur">R$</span><span class="val" data-price="mensal">500</span><span class="per" data-i18n="perMonth">/mês</span></div>
         <ul>
-          <li>Criação do site sob medida</li>
-          <li>Hospedagem e domínio inclusos</li>
-          <li>Alterações ilimitadas, quando quiser</li>
-          <li>Correção de erros por nossa conta</li>
+          <li data-i18n="p1l1">Criação do site sob medida</li>
+          <li data-i18n="p1l2">Endereço do site incluso (hospedagem e domínio)</li>
+          <li data-i18n="p1l3">Mudanças ilimitadas: preços, fotos, horários e promoções</li>
+          <li data-i18n="p1l4">Correção de erros por nossa conta</li>
         </ul>
-        <a class="btn btn-coral wa-link" data-plan="Plano Mensal" href="#" target="_blank" rel="noopener">Quero o Plano Mensal</a>
-        <p class="note">Se o plano for cancelado, o site sai do ar, a menos que o cliente assuma a hospedagem.</p>
+        <a class="btn btn-coral wa-link" data-plan="mensal" href="#" target="_blank" rel="noopener" data-i18n="p1cta">Quero o Plano Mensal</a>
+        <p class="note" data-i18n="p1n">Se o plano for cancelado, o site sai do ar, a menos que o cliente assuma a hospedagem.</p>
       </div>
       <div class="plan reveal">
-        <h3>Plano Unitário</h3>
-        <p class="desc">Para quem prefere pagar uma vez e ter o site em seu nome.</p>
-        <div class="price"><span class="cur">R$</span><span class="val" data-simples="800" data-elaborado="1.200">800</span><span class="per">pagamento único</span></div>
+        <h3 data-i18n="p2t">Plano Unitário</h3>
+        <p class="desc" data-i18n="p2d">Para quem prefere pagar uma vez e ter o site em seu nome.</p>
+        <div class="price"><span class="cur" data-i18n="cur">R$</span><span class="val" data-price="unitario">800</span><span class="per" data-i18n="perOnce">pagamento único</span></div>
         <ul>
-          <li>Criação do site sob medida</li>
-          <li>Orientação passo a passo para contratar hospedagem e domínio</li>
-          <li>Correção de erros por nossa conta</li>
-          <li>Alterações por R$ 150 cada</li>
+          <li data-i18n="p2l1">Criação do site sob medida</li>
+          <li data-i18n="p2l2">Ajuda para contratar o endereço do site (hospedagem e domínio)</li>
+          <li data-i18n="p2l3">Correção de erros por nossa conta</li>
+          <li data-i18n="p2l4">Mudanças por R$ 150 cada</li>
         </ul>
-        <a class="btn btn-coral wa-link" data-plan="Plano Unitário" href="#" target="_blank" rel="noopener">Quero o Plano Unitário</a>
-        <p class="note">Hospedagem e domínio ficam no nome e por conta do cliente.</p>
+        <a class="btn btn-coral wa-link" data-plan="unitario" href="#" target="_blank" rel="noopener" data-i18n="p2cta">Quero o Plano Unitário</a>
+        <p class="note" data-i18n="p2n">Hospedagem e domínio ficam no nome e por conta do cliente.</p>
       </div>
     </div>
     <div class="terms">
-      <div class="term reveal"><b>Pagamento</b><span>Pix ou cartão, com a taxa do link no cartão</span></div>
-      <div class="term reveal"><b>Parcelamento</b><span>Plano Unitário no cartão, com a taxa do link</span></div>
-      <div class="term reveal"><b>Preço garantido</b><span>No Mensal, o valor contratado não muda</span></div>
-      <div class="term reveal"><b>Validade</b><span>Valores para contratações até março de 2027</span></div>
+      <div class="term reveal"><b data-i18n="t1t">Pagamento</b><span data-i18n="t1p">Pix ou cartão, com a taxa do link no cartão</span></div>
+      <div class="term reveal"><b data-i18n="t2t">Parcelamento</b><span data-i18n="t2p">Plano Unitário no cartão, com a taxa do link</span></div>
+      <div class="term reveal"><b data-i18n="t3t">Preço garantido</b><span data-i18n="t3p">No Mensal, o valor contratado não muda</span></div>
+      <div class="term reveal"><b data-i18n="t4t">Validade</b><span data-i18n="t4p">Valores para contratações até março de 2027</span></div>
     </div>
   </div>
 </section>
 
-<!-- GOOGLE -->
 <section class="google" id="google">
   <div class="wrap">
     <div class="reveal">
-      <div class="eyebrow">Para começar aos poucos</div>
-      <h2>Ainda não é a hora do site?<br>Comece pelo <em>Google</em>.</h2>
-      <p class="lead">Criamos ou ajustamos o perfil do seu negócio no Google, aquele que aparece na busca e no Google Maps, para mais clientes da região encontrarem você.</p>
+      <div class="eyebrow" data-i18n="gEyebrow">Para começar aos poucos</div>
+      <h2 data-i18n="gTitle">Ainda não é a hora do site?<br>Comece pelo <em>Google</em>.</h2>
+      <p class="lead" data-i18n="gText">Criamos ou ajustamos o perfil do seu negócio no Google, aquele que aparece na busca e no Google Maps, para mais clientes da região encontrarem você.</p>
     </div>
     <div class="gbox reveal">
       <div>
-        <h3>Perfil no Google</h3>
-        <div class="price"><span class="cur">R$</span><span class="val">250</span><span class="per">pagamento único</span></div>
+        <h3 data-i18n="gName">Perfil no Google</h3>
+        <div class="price"><span class="cur" data-i18n="cur">R$</span><span class="val" data-price="google">250</span><span class="per" data-i18n="perOnce">pagamento único</span></div>
         <ul>
-          <li>Criação ou otimização do perfil, com ajuda na verificação</li>
-          <li>Categorias, descrição, horários, fotos e serviços</li>
-          <li>Link para o WhatsApp e para o site</li>
-          <li>Orientação para conquistar e responder avaliações</li>
+          <li data-i18n="gl1">Criação ou otimização do perfil, com ajuda na verificação</li>
+          <li data-i18n="gl2">Categorias, descrição, horários, fotos e serviços</li>
+          <li data-i18n="gl3">Link para o WhatsApp e para o site</li>
+          <li data-i18n="gl4">Orientação para conquistar e responder avaliações</li>
         </ul>
-        <a class="btn btn-coral wa-link" data-plan="Perfil no Google" href="#" target="_blank" rel="noopener">Quero aparecer no Google</a>
-        <p class="gnote">Contrate sozinho ou junto com qualquer plano. O Google não vende posições: um perfil completo e bem cuidado é o que aumenta as chances de aparecer entre os primeiros.</p>
+        <a class="btn btn-coral wa-link" data-plan="google" href="#" target="_blank" rel="noopener" data-i18n="gCta">Quero aparecer no Google</a>
+        <p class="gnote" data-i18n="gNote">Contrate sozinho ou junto com qualquer plano. O Google não vende posições: um perfil completo e bem cuidado é o que aumenta as chances de aparecer entre os primeiros.</p>
       </div>
       <div class="gcard" aria-hidden="true">
         <div class="map"><div class="pin"></div></div>
-        <div class="t">Seu Negócio</div>
-        <div class="stars">★★★★★ <span class="s">· Aberto agora</span></div>
-        <div class="s">Rua do seu endereço, sua cidade</div>
-        <div class="btns"><span>Rotas</span><span>Ligar</span><span>Site</span></div>
+        <div class="t" data-i18n="gcT">Seu Negócio</div>
+        <div class="stars">★★★★★ <span class="s" data-i18n="gcOpen">· Aberto agora</span></div>
+        <div class="s" data-i18n="gcAddr">Rua do seu endereço, sua cidade</div>
+        <div class="btns"><span data-i18n="gcB1">Rotas</span><span data-i18n="gcB2">Ligar</span><span>Site</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CTA FINAL -->
+<section class="about" id="quem-sou">
+  <div class="wrap">
+    <div class="portrait reveal"><div class="ring"></div><span class="mono">JL</span><!-- Para usar sua foto: troque a linha acima por <img src="foto-jady.jpg" alt="Jady Lima"> e envie a foto junto no GitHub --></div>
+    <div class="reveal">
+      <div class="eyebrow" data-i18n="aboutEyebrow">Quem sou</div>
+      <h2 data-i18n="aboutTitle">Prazer, eu sou a <em>Jady Lima</em>.</h2>
+      <p class="lead" data-i18n="aboutP1">Moro em Florianópolis, vim de São Paulo e estudo tecnologia e inteligência artificial enquanto me formo em Engenharia de Software.</p>
+      <p class="lead" style="margin-top:14px" data-i18n="aboutP2">Criei a LS Vision para que pequenos negócios tenham um site bonito e profissional sem precisar entender nada de tecnologia. Você me conta o que precisa, e eu cuido do resto.</p>
+      <div class="meta">
+        <span class="chip" data-i18n="chip1">Florianópolis e região</span>
+        <span class="chip" data-i18n="chip2">Atendimento online para todo o Brasil</span>
+        <span class="chip" data-i18n="chip3">Engenharia de Software</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="delivery" id="duvidas">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow" data-i18n="faqEyebrow">Dúvidas frequentes</div>
+      <h2 data-i18n="faqTitle">Ainda ficou alguma <em>dúvida</em>?</h2>
+    </div>
+    <div class="faq-list">
+      <details class="reveal"><summary data-i18n="q1">Preciso saber mexer em alguma coisa?</summary><p data-i18n="a1">Não. Eu crio, publico e cuido do site. Quando quiser mudar algo, é só mandar uma mensagem no WhatsApp.</p></details>
+      <details class="reveal"><summary data-i18n="q2">Já tenho Instagram. Preciso mesmo de um site?</summary><p data-i18n="a2">O Instagram é ótimo para chamar atenção, mas quem procura no Google encontra o site. Ali o cliente vê tudo em um só lugar, com cara de empresa séria, e ele é seu: não depende das regras de nenhuma rede social.</p></details>
+      <details class="reveal"><summary data-i18n="q3">E se eu não gostar do site?</summary><p data-i18n="a3">Você vê o site pronto numa videochamada antes de pagar qualquer coisa. Ajustamos juntos até ficar do seu jeito, e você só paga depois de aprovar.</p></details>
+      <details class="reveal"><summary data-i18n="q4">O site fica no meu nome?</summary><p data-i18n="a4">No Plano Unitário, sim: o endereço do site fica no seu nome. No Plano Mensal, eu cuido do endereço e de tudo para você. Se cancelar, o site sai do ar, a menos que você assuma a hospedagem.</p></details>
+      <details class="reveal"><summary data-i18n="q5">Quanto tempo leva para o site ficar pronto?</summary><p data-i18n="a5">O site simples fica no ar em até 24 horas depois da aprovação e do pagamento. Sites com agendamento, cadastro ou loja têm o prazo combinado conforme o projeto.</p></details>
+      <details class="reveal"><summary data-i18n="q6">Atende fora de Florianópolis?</summary><p data-i18n="a6">Sim. Tudo é feito online, pelo WhatsApp e por videochamada, para qualquer cidade.</p></details>
+    </div>
+  </div>
+</section>
+
 <section class="final">
   <div class="wrap reveal">
-    <div class="eyebrow">Vamos conversar</div>
-    <h2>Vamos colocar o seu negócio <em>no mapa</em>?</h2>
-    <p class="lead">Fale com Jady Lima pelo WhatsApp e receba uma proposta para o seu negócio.</p>
-    <a class="btn btn-coral wa-link" href="#" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.4Z"/></svg>
-      (48) 99824-9317
-    </a>
+    <div class="eyebrow" data-i18n="fEyebrow">Vamos conversar</div>
+    <h2 data-i18n="fTitle">Vamos colocar o seu negócio <em>no mapa</em>?</h2>
+    <p class="lead" data-i18n="fText">Fale com Jady Lima pelo WhatsApp e receba uma proposta para o seu negócio.</p>
+    <a class="btn btn-coral wa-link" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.4Z"/></svg><span data-i18n="phone">(48) 99824-9317</span></a>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <a href="#topo" class="logo"><span class="mark">LS</span><span class="name">LS VISION</span></a>
-    <span>Sites profissionais para empresas e negócios · <span id="ano"></span></span>
+    <span><span data-i18n="foot">Sites profissionais para empresas e negócios</span> · <span id="ano"></span></span>
   </div>
 </footer>
 
-<a class="wa-float wa-link" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.4Z"/></svg>
-</a>
+<a class="wa-float wa-link" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.4Z"/></svg></a>
 
 <script>
-  // WhatsApp: número e mensagem
   var WA = "5548998249317";
-  var tipo = "simples";
-  function waUrl(plano){
-    var msg = plano
-      ? "Olá! Vim pelo site da LS Vision e tenho interesse no " + plano + (plano.indexOf("Google") === -1 ? " (site " + tipo + ")" : "") + "."
-      : "Olá! Vim pelo site da LS Vision e quero saber mais sobre um site para o meu negócio.";
+  var PRICES = {
+    pt: { mensal:{simples:"500", elaborado:"900"}, unitario:{simples:"800", elaborado:"1.200"}, google:{simples:"250", elaborado:"250"} },
+    en: { mensal:{simples:"600", elaborado:"900"}, unitario:{simples:"900", elaborado:"1,200"}, google:{simples:"250", elaborado:"250"} }
+  };
+  var EN = {
+    nav1:"Why a website", nav2:"How it works", nav3:"Plans", nav4:"About me", nav5:"FAQ", navcta:"Chat on WhatsApp",
+    heroEyebrow:"Professional websites for businesses",
+    heroTitle:"Your business deserves to be <em>found</em>.",
+    heroText:"A website of your own, beautiful and ready to turn every interested visitor into a new customer.",
+    heroCta:"Ask me on WhatsApp", heroCta2:"See plans",
+    guarantee:"You only pay <b>after you've seen and approved</b> your website.",
+    trust1:"to get a simple website live", trust2:"custom-made", trust3b:"$0", trust3:"to fix bugs",
+    whyEyebrow:"Why have a website", whyTitle:"Before buying, customers <em>search</em>.",
+    whyText:"Even people who come by referral look up your name on Google before they visit. If they find nothing, or just an inactive social media page, that referral may end up with a competitor.",
+    easyEyebrow:"No hassle", easyTitle:"You don't need to know how to do anything.",
+    easyText:"Want to change a price, a photo or your opening hours? Just send a WhatsApp message. I'll take care of it, and you keep doing what you do best: running your business.",
+    chat1:"Hi Jady! Can you change the haircut price to $60?", chat2:"Done, it's already updated on the website!",
+    c1t:"Get found", c1p:"People looking for your service in your area find you, not just the ones who already know you.",
+    c2t:"Earn trust", c2p:"A professional website shows that your business is serious, established and cares about its customers.",
+    c3t:"Sell around the clock", c3p:"Services, prices, photos and location available 24 hours a day, even when you're closed.",
+    c4t:"Own your space", c4p:"On social media, the rules and reach change without notice. Your website is your address online.",
+    quote:"Social media gets attention. A website closes the sale: it's where customers find everything they need to choose you.",
+    delEyebrow:"What LS Vision delivers", delTitle:"A website that <em>looks</em> like your business.",
+    f1t:"Custom-made", f1p:"No generic templates. Colors, copy and photos designed for your audience.",
+    f2t:"Perfect on mobile", f2p:"Most customers will open it on their phone, and it looks flawless there.",
+    f3t:"Contact in one tap", f3p:"WhatsApp button, map and opening hours at hand so customers can reach you.",
+    f4t:"Direct support", f4p:"You talk directly to me on WhatsApp, with no bots and no call centers.",
+    bigEyebrow:"Delivery", bigText:"After your approval and payment, a simple website goes live within 24 hours. Your business starts being found right away.",
+    s1t:"Conversation", s1p:"We get to know your business and choose the plan",
+    s2t:"Content", s2p:"You send your logo, photos and details",
+    s3t:"Presentation", s3p:"We show you the website on a video call and adjust it together",
+    s4t:"Approval", s4p:"You approve it, and only then make the payment",
+    s5t:"Live in 24h", s5p:"Your website published",
+    promise:"You only pay after you've seen and approved your website.",
+    planEyebrow:"Pricing", planTitle:"Choose how you want to <em>start</em>.",
+    tSimple:"Simple website", tAdv:"Advanced website",
+    badge:"Most worry-free", cur:"US$", perMonth:"/month", perOnce:"one-time payment",
+    p1t:"Monthly Plan", p1d:"For those who don't want to worry about a thing: I take care of everything, every month.",
+    p1l1:"Custom website build", p1l2:"Website address included (hosting and domain)", p1l3:"Unlimited changes: prices, photos, hours and promotions", p1l4:"Bug fixes on us",
+    p1cta:"I want the Monthly Plan", p1n:"If the plan is cancelled, the website goes offline unless the customer takes over hosting.",
+    p2t:"One-time Plan", p2d:"For those who prefer to pay once and own the website.",
+    p2l1:"Custom website build", p2l2:"Help setting up your website address (hosting and domain)", p2l3:"Bug fixes on us", p2l4:"Changes at US$ 50 each",
+    p2cta:"I want the One-time Plan", p2n:"Hosting and domain are in the customer's name and at the customer's expense.",
+    t1t:"Payment", t1p:"Credit card, with the payment-link fee",
+    t2t:"Installments", t2p:"One-time Plan by card, with the payment-link fee",
+    t3t:"Locked-in price", t3p:"On the Monthly Plan, your price never changes",
+    t4t:"Validity", t4p:"Prices for sign-ups until March 2027",
+    gEyebrow:"Start small", gTitle:"Not ready for a website yet?<br>Start with <em>Google</em>.",
+    gText:"We create or optimize your business profile on Google, the one that shows up in Search and on Google Maps, so more local customers can find you.",
+    gName:"Google Business Profile",
+    gl1:"Profile setup or optimization, with help through verification", gl2:"Categories, description, hours, photos and services",
+    gl3:"Links to WhatsApp and your website", gl4:"Guidance on earning and replying to reviews",
+    gCta:"I want to show up on Google",
+    gNote:"Available on its own or with any plan. Google doesn't sell rankings: a complete, well-kept profile is what improves your chances of appearing near the top.",
+    gcT:"Your Business", gcOpen:"· Open now", gcAddr:"Your street, your city", gcB1:"Directions", gcB2:"Call",
+    aboutEyebrow:"About me", aboutTitle:"Nice to meet you, I'm <em>Jady Lima</em>.",
+    aboutP1:"I live in Florianópolis, Brazil, originally from São Paulo, and I study technology and artificial intelligence while finishing my Software Engineering degree.",
+    aboutP2:"I created LS Vision so small businesses can have a beautiful, professional website without needing to understand anything about technology. You tell me what you need, and I take care of the rest.",
+    chip1:"Based in Florianópolis, Brazil", chip2:"Working online worldwide", chip3:"Software Engineering",
+    faqEyebrow:"Frequently asked questions", faqTitle:"Still have a <em>question</em>?",
+    q1:"Do I need to know how to do anything?", a1:"No. I build, publish and look after the website. Whenever you want to change something, just send a WhatsApp message.",
+    q2:"I already have Instagram. Do I really need a website?", a2:"Instagram is great for getting attention, but people searching on Google find websites. A website shows everything in one place, looks professional, and it's yours: it doesn't depend on any social network's rules.",
+    q3:"What if I don't like the website?", a3:"You see the finished website on a video call before paying anything. We adjust it together until it's right, and you only pay once you approve it.",
+    q4:"Will the website be in my name?", a4:"On the One-time Plan, yes: the website address is in your name. On the Monthly Plan, I handle the address and everything else for you. If you cancel, the website goes offline unless you take over hosting.",
+    q5:"How long does it take?", a5:"A simple website goes live within 24 hours of approval and payment. Websites with booking, sign-up or a store have a timeline agreed per project.",
+    q6:"Do you work with clients outside Florianópolis?", a6:"Yes. Everything is done online, by WhatsApp and video call, for clients anywhere.",
+    fEyebrow:"Let's talk", fTitle:"Ready to put your business <em>on the map</em>?",
+    fText:"Talk to Jady Lima on WhatsApp and get a proposal for your business.",
+    phone:"+55 48 99824-9317", foot:"Professional websites for companies and businesses"
+  };
+  var NOTES = {
+    pt:{ simples:"Apresentação do negócio com serviços, preços, fotos, horários, mapa e WhatsApp.", elaborado:"Tudo do site simples, mais cadastro de clientes, agendamento online, loja virtual ou formulários." },
+    en:{ simples:"A business showcase with services, prices, photos, opening hours, map and WhatsApp.", elaborado:"Everything in the simple website, plus customer sign-up, online booking, an online store or forms." }
+  };
+  var PLAN_NAMES = {
+    pt:{ mensal:"Plano Mensal", unitario:"Plano Unitário", google:"Perfil no Google" },
+    en:{ mensal:"Monthly Plan", unitario:"One-time Plan", google:"Google Business Profile" }
+  };
+  var PT = {};
+  document.querySelectorAll("[data-i18n]").forEach(function(el){ if (!(el.dataset.i18n in PT)) PT[el.dataset.i18n] = el.innerHTML; });
+
+  var lang = "pt", tipo = "simples";
+
+  function waUrl(plan){
+    var msg;
+    if (lang === "en"){
+      msg = plan ? "Hi! I found LS Vision's website and I'm interested in the " + PLAN_NAMES.en[plan] + (plan !== "google" ? " (" + (tipo === "simples" ? "simple" : "advanced") + " website)" : "") + "."
+                 : "Hi! I found LS Vision's website and I'd like to know more about a website for my business.";
+    } else {
+      msg = plan ? "Olá! Vim pelo site da LS Vision e tenho interesse no " + PLAN_NAMES.pt[plan] + (plan !== "google" ? " (site " + tipo + ")" : "") + "."
+                 : "Olá! Vim pelo site da LS Vision e quero saber mais sobre um site para o meu negócio.";
+    }
     return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
   }
-  function updateLinks(){
+  function render(){
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var k = el.dataset.i18n;
+      el.innerHTML = (lang === "en" && EN[k] !== undefined) ? EN[k] : PT[k];
+    });
+    document.querySelectorAll("[data-price]").forEach(function(v){ v.textContent = PRICES[lang][v.dataset.price][tipo]; });
+    document.getElementById("typeNote").textContent = NOTES[lang][tipo];
     document.querySelectorAll(".wa-link").forEach(function(a){ a.href = waUrl(a.dataset.plan); });
+    document.documentElement.lang = lang === "en" ? "en" : "pt-BR";
+    document.title = lang === "en" ? "LS Vision | Professional websites for businesses" : "LS Vision | Sites profissionais para empresas e negócios";
+    document.querySelectorAll(".lang button").forEach(function(b){ b.classList.toggle("active", b.dataset.lang === lang); });
   }
-  updateLinks();
+  function setLang(l){
+    lang = l;
+    try { localStorage.setItem("lsv-lang", l); } catch(e){}
+    try { history.replaceState(null, "", l === "en" ? "#en" : location.pathname); } catch(e){}
+    render();
+  }
+  document.querySelectorAll(".lang button").forEach(function(b){ b.addEventListener("click", function(){ setLang(b.dataset.lang); }); });
 
-  // Alternar simples / elaborado
-  var notes = {
-    simples: "Apresentação do negócio com serviços, preços, fotos, horários, mapa e WhatsApp.",
-    elaborado: "Tudo do site simples, mais cadastro de clientes, agendamento online, loja virtual ou formulários."
-  };
+  // idioma inicial: link com #en, escolha salva, ou idioma do navegador
+  (function(){
+    var saved = null; try { saved = localStorage.getItem("lsv-lang"); } catch(e){}
+    if (location.hash === "#en") lang = "en";
+    else if (saved) lang = saved;
+    else if (!/^pt/i.test(navigator.language || "pt")) lang = "en";
+  })();
+
   document.querySelectorAll(".toggle button").forEach(function(b){
     b.addEventListener("click", function(){
       tipo = b.dataset.type;
       document.querySelectorAll(".toggle button").forEach(function(x){ x.classList.toggle("active", x === b); x.setAttribute("aria-selected", x === b); });
-      document.getElementById("typeNote").textContent = notes[tipo];
-      document.querySelectorAll(".price .val[data-simples]").forEach(function(v){
+      document.querySelectorAll("[data-price]").forEach(function(v){
         v.style.opacity = 0;
-        setTimeout(function(){ v.textContent = v.dataset[tipo]; v.style.opacity = 1; }, 180);
+        setTimeout(function(){ v.textContent = PRICES[lang][v.dataset.price][tipo]; v.style.opacity = 1; }, 180);
       });
-      updateLinks();
+      document.getElementById("typeNote").textContent = NOTES[lang][tipo];
+      document.querySelectorAll(".wa-link").forEach(function(a){ a.href = waUrl(a.dataset.plan); });
     });
   });
 
-  // Menu com fundo ao rolar
   var nav = document.getElementById("nav");
   function onScroll(){ nav.classList.toggle("scrolled", window.scrollY > 40); }
   window.addEventListener("scroll", onScroll); onScroll();
 
-  // Animação ao aparecer
   if ("IntersectionObserver" in window){
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
@@ -474,8 +652,8 @@
   } else {
     document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
   }
-
   document.getElementById("ano").textContent = new Date().getFullYear();
+  render();
 </script>
 </body>
 </html>
